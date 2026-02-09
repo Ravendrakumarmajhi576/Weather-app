@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="search">
+            <input type="text" placeholder="Enter city name" spellcheck="false">
+            <button> <img src="weather-app-img/images/search.png" alt="" srcset=""> </button>
+        </div>
+
+        <div class="weather">
+            <img src="weather-app-img/images/rain.png" alt="" srcset="" class="weater-icon">
+            <h2 class="temp ">28°C</h2>
+
+            <h2 class="city-name">New delhi</h2>
+
+            <div class="details">
+                <div class="col">
+                    <img src="weather-app-img/images/humidity.png" alt="" srcset="">
+                    <div>
+                        <p class="humidity"> 50%</p>
+                        <p>humidity</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <img src="weather-app-img/images/wind.png" alt="" srcset="">
+                    <div>
+                        <p class="wind">15 km/h</p>
+                        <p>wind-speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    const apiKey = "f6edac53a29c227d4575691b9d67d466";
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    const searchbox = document.querySelector(".search input");
+    const searchBtn = document.querySelector(".search button");
+    const weatherIcon = document.querySelector(".weather-icon");
+
+    async function checkWeather(city) {
+        const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+        const data = await response.json();
+
+        if (data.cod === "404") {
+            alert("City not found");
+            return;
+        }
+
+        document.querySelector(".city-name").innerHTML = data.name;
+        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+        document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+
+        if (data.weather[0].main === "Clouds") {
+            weatherIcon.src = "weather-app-img/images/clouds.png";
+        } 
+        else if (data.weather[0].main === "Clear") {
+            weatherIcon.src = "weather-app-img/images/clear.png";
+        } 
+        else if (data.weather[0].main === "Rain") {
+            weatherIcon.src = "weather-app-img/images/rain.png";
+        } 
+        else if (data.weather[0].main === "Drizzle") {
+            weatherIcon.src = "weather-app-img/images/drizzle.png";
+        } 
+        else if (data.weather[0].main === "Mist") {
+            weatherIcon.src = "weather-app-img/images/mist.png";
+        }
+    }
+
+    searchBtn.addEventListener("click", () => {
+        checkWeather(searchbox.value);
+    });
+
+    // default city
+    checkWeather("Indore");
+</script>
+
+   
+
+
+</body>
+
+</html>
